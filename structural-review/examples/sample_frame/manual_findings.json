@@ -1,0 +1,46 @@
+[
+  {
+    "id": "DR-01",
+    "severity": "Major",
+    "category": "Design report vs model",
+    "title": "Column size in model (230x230) differs from design report / GA (300x450)",
+    "location": "Members 1 TO 12 (all columns)",
+    "source": "Design report section 4.2 (p. 7); GA drawing S-101 column schedule C1",
+    "detail": "The design report and column schedule specify C1 = 300 x 450 mm, but the STAAD model uses PRIS YD 0.23 ZD 0.23. The analysed stiffness, drift and design are therefore not representative of the structure to be built, and 230 mm violates IS 13920 cl. 7.1.1.",
+    "reference": "IS 13920:2016 cl. 7.1.1",
+    "recommendation": "Model columns as 300 x 450 (YD 0.45 ZD 0.3) with orientation per the GA, re-run analysis and design."
+  },
+  {
+    "id": "DR-02",
+    "severity": "Major",
+    "category": "Loads",
+    "title": "Live load on first floor applied upwards",
+    "location": "Load 2, YRANGE 3.4-3.6",
+    "source": "STAAD model + Design report Table 3 (LL 3 kN/m2, office)",
+    "detail": "FLOAD +3 kN/m2 acts upwards, so the 3 kN/m2 imposed load in the design report is cancelling dead load instead of adding to it.",
+    "reference": "IS 875 (Part 2):1987 Table 1",
+    "recommendation": "Change to FLOAD -3 GY."
+  },
+  {
+    "id": "DR-03",
+    "severity": "Major",
+    "category": "Loads",
+    "title": "Seismic load in Z direction not considered",
+    "location": "Load cases",
+    "source": "Design report section 3.4 states EQ considered in both directions",
+    "detail": "Only EQ X is modelled although the report claims both directions were designed.",
+    "reference": "IS 1893 (Part 1):2016 cl. 6.3.2.1",
+    "recommendation": "Add LOAD 4 EQ Z (1893 LOAD Z 1) and the corresponding combinations."
+  },
+  {
+    "id": "GA-01",
+    "severity": "Minor",
+    "category": "Drawings vs model",
+    "title": "Concrete grade / rebar grade not stated in model",
+    "location": "Concrete design block",
+    "source": "GA drawing S-101 general notes: M25, Fe500",
+    "detail": "STAAD design uses default material strengths.",
+    "reference": "IS 456:2000",
+    "recommendation": "Add FC 25000 and FYMAIN 500000 (kN/m2) to the concrete design block."
+  }
+]

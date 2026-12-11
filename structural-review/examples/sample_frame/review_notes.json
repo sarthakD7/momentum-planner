@@ -1,0 +1,10 @@
+{
+  "scope": "Peer review of the STAAD.Pro model, design report and GA drawings of a sample G+1 RC frame (test file with deliberately planted errors).",
+  "structure": "G+1 RC moment-resisting frame, 2 x 1 bays (8 m x 5 m), storey height 3.5 m, Zone III, isolated footings.",
+  "key_points": [
+    "Model integrity errors: duplicate joint, zero-length and overlapping members, missing support at joint 6.",
+    "Self-weight and most ultimate load combinations were missing; live load acted upwards on the first floor.",
+    "Columns (230x230) and beams (150 wide) did not match the GA schedules and violate IS 13920 minimum sizes."
+  ],
+  "limitations": ["Example only: the design report and GA drawings referred to are fictitious."]
+}

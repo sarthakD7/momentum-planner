@@ -1,0 +1,3 @@
+# Client project files (STAAD models, reports, drawings) must not be committed:
+# this repository may be published. Keep real reviews here, locally only.
+projects/

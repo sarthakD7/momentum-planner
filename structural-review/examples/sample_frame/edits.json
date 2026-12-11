@@ -1,0 +1,20 @@
+[
+  {"issue": "DR-01", "op": "set_member_property", "members": "1 TO 12", "spec": "PRIS YD 0.45 ZD 0.3",
+   "reason": "columns 300x450 per GA S-101 column schedule"},
+  {"issue": "D01-1", "op": "set_member_property", "members": "13 TO 19", "spec": "PRIS YD 0.45 ZD 0.23",
+   "reason": "beam width 230 per GA S-102 beam schedule (min 200 per IS 13920)"},
+  {"issue": "DR-02", "op": "replace_text", "find": "^(YRANGE 3.4 3.6 FLOAD) 3 GY", "replace": "\\1 -3 GY", "section": "load",
+   "reason": "imposed load must act downwards"},
+  {"issue": "DR-03", "op": "add_load_case", "text": "LOAD 4 LOADTYPE Seismic TITLE EQ Z\n1893 LOAD Z 1",
+   "reason": "seismic load along Z"},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 207, "title": "1.2(DL+LL+EQZ)", "factors": {"1": 1.2, "2": 1.2, "4": 1.2}},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 208, "title": "1.2(DL+LL-EQZ)", "factors": {"1": 1.2, "2": 1.2, "4": -1.2}},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 209, "title": "1.5(DL+EQZ)", "factors": {"1": 1.5, "4": 1.5}},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 210, "title": "1.5(DL-EQZ)", "factors": {"1": 1.5, "4": -1.5}},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 211, "title": "0.9DL+1.5EQZ", "factors": {"1": 0.9, "4": 1.5}},
+  {"issue": "DR-03", "op": "add_load_combination", "number": 212, "title": "0.9DL-1.5EQZ", "factors": {"1": 0.9, "4": -1.5}},
+  {"issue": "DR-03", "op": "replace_text", "find": "^LOAD LIST 101 201 TO 206$", "replace": "LOAD LIST 101 201 TO 212",
+   "reason": "include new combinations in design"},
+  {"issue": "GA-01", "op": "insert_after", "anchor": "^CODE INDIAN", "text": "FC 25000 ALL\nFYMAIN 500000 ALL\nFYSEC 500000 ALL",
+   "reason": "M25 / Fe500 per GA general notes"}
+]

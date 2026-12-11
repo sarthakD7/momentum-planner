@@ -1,0 +1,116 @@
+{
+ "remaining_findings": [
+  {
+   "id": "L15-1",
+   "code": "L15",
+   "severity": "Observation",
+   "category": "Loads",
+   "title": "Orthogonal seismic effects (100% + 30%)",
+   "location": "",
+   "detail": "IS 1893 (Part 1):2016 cl. 6.3.4 requires 100% + 30% orthogonal combination for buildings with plan irregularities or where lateral load resisting elements are not oriented along orthogonal axes.",
+   "recommendation": "Confirm whether the building is plan-irregular (Table 5) and add \u00b1EQx \u00b10.3EQz combinations if so.",
+   "reference": "IS 1893 (Part 1):2016 cl. 6.3.4",
+   "autofix": false,
+   "data": {},
+   "source": "STAAD model (automated check)"
+  }
+ ],
+ "by_code": [
+  {
+   "code": "A04",
+   "before": 1,
+   "after": 0,
+   "title": "FINISH command missing"
+  },
+  {
+   "code": "A06",
+   "before": 1,
+   "after": 0,
+   "title": "Concrete / rebar grade not specified for concrete design"
+  },
+  {
+   "code": "A07",
+   "before": 1,
+   "after": 0,
+   "title": "No LOAD LIST before design"
+  },
+  {
+   "code": "D01",
+   "before": 1,
+   "after": 0,
+   "title": "Beam width less than 200 mm"
+  },
+  {
+   "code": "D03",
+   "before": 1,
+   "after": 0,
+   "title": "Column minimum dimension less than 300 mm"
+  },
+  {
+   "code": "D06",
+   "before": 1,
+   "after": 0,
+   "title": "Slender columns (Lex/D > 12)"
+  },
+  {
+   "code": "G01",
+   "before": 1,
+   "after": 0,
+   "title": "Coincident (duplicate) joints"
+  },
+  {
+   "code": "G02",
+   "before": 1,
+   "after": 0,
+   "title": "Zero-length members"
+  },
+  {
+   "code": "G09",
+   "before": 1,
+   "after": 0,
+   "title": "Members overlapping other members"
+  },
+  {
+   "code": "L02",
+   "before": 1,
+   "after": 0,
+   "title": "Self-weight not applied"
+  },
+  {
+   "code": "L06",
+   "before": 1,
+   "after": 0,
+   "title": "Seismic load in one direction only"
+  },
+  {
+   "code": "L07",
+   "before": 1,
+   "after": 0,
+   "title": "Required ultimate load combinations missing"
+  },
+  {
+   "code": "L11",
+   "before": 1,
+   "after": 0,
+   "title": "Upward (positive) gravity loads in dead/live cases"
+  },
+  {
+   "code": "L15",
+   "before": 0,
+   "after": 1,
+   "title": "Orthogonal seismic effects (100% + 30%)"
+  },
+  {
+   "code": "P01",
+   "before": 1,
+   "after": 0,
+   "title": "Members without section property"
+  },
+  {
+   "code": "S03",
+   "before": 1,
+   "after": 0,
+   "title": "Joints at foundation level without support"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+[
+ {
+  "issue": "G01-1",
+  "action": "Merged duplicate joints",
+  "detail": "1 duplicate joint(s) merged: 19->8. Member incidences, supports and joint loads renumbered. Joint/member generation commands (if any) were expanded."
+ },
+ {
+  "issue": "G02-1",
+  "action": "Deleted members",
+  "detail": "Members 27 deleted (zero length); removed from property, constants, release, load and design lists."
+ },
+ {
+  "issue": "G09-1",
+  "action": "Deleted members",
+  "detail": "Members 28 deleted (overlaps existing members over its full length); removed from property, constants, release, load and design lists."
+ },
+ {
+  "issue": "S03-1",
+  "action": "Added supports",
+  "detail": "'6 FIXED' added (same fixity as the other foundation joints)."
+ },
+ {
+  "issue": "L02-1",
+  "action": "Added self-weight",
+  "detail": "'SELFWEIGHT Y -1' added to load case 1 (DL)."
+ },
+ {
+  "issue": "L07-1",
+  "action": "Added load combinations",
+  "detail": "6 LOAD COMB added: 201 = 1.2(DL+LL+EQX); 202 = 1.5(DL+EQX); 203 = 0.9DL+1.5EQX; 204 = 1.2(DL+LL-EQX); 205 = 1.5(DL-EQX); 206 = 0.9DL-1.5EQX"
+ },
+ {
+  "issue": "A07-1",
+  "action": "Added LOAD LIST before design",
+  "detail": "'LOAD LIST 101 201 TO 206' inserted before the design commands."
+ },
+ {
+  "issue": "A04-1",
+  "action": "Added FINISH",
+  "detail": "FINISH appended at the end of the file."
+ },
+ {
+  "issue": "DR-01",
+  "action": "Section property revised",
+  "detail": "Members 1 TO 12: PRIS YD 0.45 ZD 0.3. columns 300x450 per GA S-101 column schedule"
+ },
+ {
+  "issue": "D01-1",
+  "action": "Section property revised",
+  "detail": "Members 13 TO 19: PRIS YD 0.45 ZD 0.23. beam width 230 per GA S-102 beam schedule (min 200 per IS 13920)"
+ },
+ {
+  "issue": "DR-02",
+  "action": "Text revised",
+  "detail": "'YRANGE 3.4 3.6 FLOAD 3 GY' -> 'YRANGE 3.4 3.6 FLOAD -3 GY'. imposed load must act downwards"
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load case added",
+  "detail": "LOAD 4 LOADTYPE Seismic TITLE EQ Z. seismic load along Z"
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 207 1.2(DL+LL+EQZ): 1 1.2 2 1.2 4 1.2. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 208 1.2(DL+LL-EQZ): 1 1.2 2 1.2 4 -1.2. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 209 1.5(DL+EQZ): 1 1.5 4 1.5. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 210 1.5(DL-EQZ): 1 1.5 4 -1.5. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 211 0.9DL+1.5EQZ: 1 0.9 4 1.5. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Load combination added",
+  "detail": "LOAD COMB 212 0.9DL-1.5EQZ: 1 0.9 4 -1.5. "
+ },
+ {
+  "issue": "DR-03",
+  "action": "Text revised",
+  "detail": "'LOAD LIST 101 201 TO 206' -> 'LOAD LIST 101 201 TO 212'. include new combinations in design"
+ },
+ {
+  "issue": "GA-01",
+  "action": "Commands inserted",
+  "detail": "After '^CODE INDIAN': FC 25000 ALL / FYMAIN 500000 ALL / FYSEC 500000 ALL. M25 / Fe500 per GA general notes"
+ }
+]
