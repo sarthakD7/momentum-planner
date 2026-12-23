@@ -368,6 +368,9 @@ body[data-view="plan"] .mtitle{display:none}
 .datelabel:hover{border-color:var(--line);background:var(--surface)}
 .focv,.ovv,.goalv{grid-column:1/-1}
 .focwrap{max-width:560px;margin:0 auto;padding:24px 16px 32px}
+.climbwrap{max-width:1180px;margin:0 auto;padding:16px 16px 0}
+.climbwrap+.focwrap{padding-top:8px}
+@media (max-width:760px){.climbwrap{padding:8px 0 0}}
 .focus-big .ring{width:min(300px,72vw)}
 .focus-big .ftime{font-size:56px}
 .ovhead{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
@@ -1299,6 +1302,7 @@ body.dashdrag,body.dashdrag *{cursor:grabbing!important;user-select:none!importa
   </aside>
 
   <section class="pane focv" id="focusView" hidden aria-label="Focus timer"><div class="scroll">
+      <div class="climbwrap"><div class="climb climb-session" data-climb="session" role="img" aria-label="Focus session shown as a climb up a mountain trail"></div></div>
       <div class="focwrap">
         <div class="focus focus-big">
           <div class="fmode" id="fMode">Focus</div>
@@ -3784,10 +3788,8 @@ function renderStats() {
   const d7 = days(7), fm = d => ((state.flogs[d] && state.flogs[d].sessions) || []).reduce((a, x) => a + (x.min || 0), 0);
   const f7 = d7.map(fm), fToday = f7[6], fWeek = f7.reduce((a, b) => a + b, 0), sess = ((state.flogs[t] && state.flogs[t].sessions) || []).length;
   const focusT = tile({ icon: "focus", title: "Focus", go: "focus", open: "Timer", sec: "momentum", body: `
-    <div class="big">${fToday}<small>of ${sx.focusTarget} min</small></div>
-    <div class="pbar"><i style="width:${Math.min(100, fToday / Math.max(1, sx.focusTarget) * 100)}%"></i></div>
-    <p class="sub"><b>${sess}</b> session${sess === 1 ? "" : "s"} today · <b>${fmtDur(fWeek) || "0m"}</b> this week</p>
-    ${barsHTML(f7, d7.map(narrow), d7.map((d, i) => `${dayLabel(d)} · ${f7[i]} min`), { max: Math.max(sx.focusTarget, ...f7), thr: sx.focusTarget, fmt: v => v + "m" })}` });
+    <div class="climb climb-day" data-climb="day" role="img" aria-label="Today's focus: ${fToday} of ${sx.focusTarget} minutes, shown as a climb to the summit"></div>
+    <p class="sub"><b>${fToday}</b> of ${sx.focusTarget} min · <b>${sess}</b> session${sess === 1 ? "" : "s"} today · <b>${fmtDur(fWeek) || "0m"}</b> this week</p>` });
   const done7 = d7.map(d => all.filter(x => x.date === d && x.done).length), plan7 = d7.map(d => all.filter(x => x.date === d && !x.skipped).length);
   const pd = plan7.reduce((a, b) => a + b, 0), dd = done7.reduce((a, b) => a + b, 0);
   const ws0 = weekStart(t), cw = periodStats(ws0, addDays(ws0, 6)), lw = periodStats(addDays(ws0, -7), addDays(ws0, -1));
@@ -3911,6 +3913,24 @@ function tick() {
   if (f.status === "running" || f.status === "paused") { chip.hidden = false; chip.textContent = `${f.mode === "focus" ? "Focus" : "Break"} ${mmss(rem)}${f.status === "paused" ? " ‖" : ""}`; chip.classList.toggle("brk", f.mode !== "focus"); }
   else chip.hidden = true;
   if (f.status === "running" && rem <= 0) fComplete(f.endsAt);
+  if (window.mpClimb) { try { window.mpClimb.tick(climbInfo(f, rem, full)); } catch (e) { console.warn("climb", e); } }
+}
+// The climb: the Focus page walks each session from trailhead to summit; the Dashboard climbs the whole day toward the focus target
+function climbInfo(f, rem, full) {
+  const ses = (state.flogs[today()] && state.flogs[today()].sessions) || [], logged = ses.reduce((a, x) => a + (x.min || 0), 0);
+  const target = Math.max(15, set().focusTarget || 120), inFocus = f.mode === "focus" && (f.status === "running" || f.status === "paused");
+  const sp = inFocus ? clamp(1 - rem / full, 0, 1) : f.mode === "focus" ? 0 : 1, live = inFocus ? (full - rem) / 60000 : 0;
+  const t = state.tasks.get(f.taskId), segs = ses.slice(-10).map(x => ({ w: x.min || 1, fill: 1 }));
+  if (inFocus) segs.push({ w: f.focusMin, fill: sp });
+  let left = target - logged - (inFocus ? f.focusMin : 0); while (left > 0 && segs.length < 12) { segs.push({ w: Math.min(f.focusMin, left), fill: 0 }); left -= f.focusMin; }
+  const total = logged + live, hm = m => `${Math.floor(m / 60)}:${String(Math.floor(m % 60)).padStart(2, "0")}`;
+  return {
+    session: { p: sp, mode: f.mode === "focus" ? (t ? "FOCUS · " + esc(t.title).toUpperCase().slice(0, 40) : "FOCUS") : "BREAK", time: mmss(rem), segs,
+      moving: f.status === "running", paused: f.status === "paused", brk: f.mode !== "focus", idleText: "AT THE TRAILHEAD · PRESS START TO CLIMB" },
+    day: { p: total / target, mode: "TODAY'S CLIMB", time: `${hm(total)}<small>OF ${hm(target)}</small>`, target, moving: inFocus && f.status === "running",
+      segs: [...ses.map(x => ({ w: x.min || 1, fill: 1 })), ...(inFocus ? [{ w: f.focusMin, fill: sp }] : []), ...(target - logged - (inFocus ? f.focusMin : 0) > 0 ? [{ w: target - logged - (inFocus ? f.focusMin : 0), fill: 0 }] : [])],
+      idleText: "START A FOCUS SESSION TO SET OFF" },
+  };
 }
 
 /* ---------- actions ---------- */
